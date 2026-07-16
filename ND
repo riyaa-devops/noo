@@ -1,0 +1,20 @@
+docker --version
+docker images
+docker ps
+docker ps -a
+
+docker build -t node-app .
+docker run -d -p 3000:3000 node-app
+
+docker stop <container-id>
+docker rm <container-id>
+docker rmi node-app
+
+docker logs <container-id>
+
+docker swarm init
+docker node ls
+docker service create --name node-service -p 3000:3000 node-app
+docker service ls
+docker service ps node-service
+docker service scale node-service=3
