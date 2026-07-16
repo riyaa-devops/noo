@@ -18,3 +18,24 @@ docker service create --name node-service -p 3000:3000 node-app
 docker service ls
 docker service ps node-service
 docker service scale node-service=3
+
+
+minikube start
+
+eval $(minikube docker-env)
+
+docker build -t node-app:latest .
+
+kubectl create deployment node-deployment --image=node-app:latest
+
+kubectl scale deployment node-deployment --replicas=3
+
+kubectl expose deployment node-deployment --type=NodePort --port=3000
+
+kubectl get deployments
+
+kubectl get pods
+
+kubectl get services
+
+minikube service node-deployment
